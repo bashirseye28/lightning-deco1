@@ -36,13 +36,13 @@ export default function ProjectsPage() {
       />
 
       {/* 3️⃣ Project Grid Entrance */}
-      <motion.div
+      {/* <motion.div
         style={{ opacity: gridOpacity, y: gridY }}
         transition={{ duration: 1, ease: 'easeOut' }}
         className="relative z-10"
-      >
+      > */}
         <ProjectsGrid />
-      </motion.div>
+      {/* </motion.div> */}
 
       {/* 4️⃣ Featured Project Spotlight */}
       <FeaturedProject />

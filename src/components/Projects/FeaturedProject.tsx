@@ -1,7 +1,8 @@
 "use client"
 
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import Image from "next/image"
+import Link from "next/link"
 import { useRef } from "react"
 
 export default function FeaturedProject() {
@@ -16,26 +17,25 @@ export default function FeaturedProject() {
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.85])
   const glowStrength = useTransform(scrollYProgress, [0, 0.5, 1], [0.5, 1, 0.6])
 
-  // Derived style strings for boxShadow & borderColor
-  const boxShadowValue = useTransform(glowStrength, (v: number) => {
-    return `0 0 ${10 + v * 15}px rgba(212,175,55,${0.3 + v * 0.3})`
-  })
+  // Derived glow-responsive styling (type-safe)
+  const boxShadowValue = useTransform(glowStrength, (v: number) =>
+    `0 0 ${10 + v * 15}px rgba(212,175,55,${0.3 + v * 0.3})`
+  )
 
-  const borderColorValue = useTransform(glowStrength, (v: number) => {
-    return `rgba(212,175,55,${0.6 + v * 0.4})`
-  })
+  const borderColorValue = useTransform(glowStrength, (v: number) =>
+    `rgba(212,175,55,${0.6 + v * 0.4})`
+  )
 
-  const edgeShadow = useTransform(glowStrength, (v: number) => {
-    return `0 0 ${20 + v * 10}px rgba(212,175,55,${0.4 + v * 0.2})`
-  })
+  const edgeShadow = useTransform(glowStrength, (v: number) =>
+    `0 0 ${20 + v * 10}px rgba(212,175,55,${0.4 + v * 0.2})`
+  )
 
-  // ✨ Scroll-reactive Glass Morph Flow transition
+  // ✨ Scroll-reactive “Glass Morph Flow” line transition
   const flowWidth = useTransform(scrollYProgress, [0, 1], ["30%", "100%"])
   const flowOpacity = useTransform(scrollYProgress, [0, 1], [0.1, 0.55])
   const flowBlur = useTransform(scrollYProgress, [0, 1], ["blur(12px)", "blur(4px)"])
   const flowGlow = useTransform(scrollYProgress, [0, 1], [8, 20])
 
-  // ✅ Proper motion value transform for box shadow (type-safe)
   const flowBoxShadow = useTransform(flowGlow, (v: number) =>
     `0 0 ${v}px rgba(212,175,55,0.5), 0 0 ${v * 1.5}px rgba(212,175,55,0.3)`
   )
@@ -68,7 +68,7 @@ export default function FeaturedProject() {
             viewport={{ once: true }}
             className="relative bg-black/30 backdrop-blur-2xl border border-[#D4AF37]/20 px-10 md:px-14 py-14 rounded-[2rem] shadow-[0_0_80px_-20px_rgba(212,175,55,0.25)]"
           >
-            {/* ✨ Animated Living Gold Edge */}
+            {/* ✨ Animated Gold Edge */}
             <motion.div
               style={{
                 opacity: glowStrength,
@@ -101,25 +101,27 @@ export default function FeaturedProject() {
               Located in Dubai, it embodies the dialogue between stillness and illumination.
             </p>
 
-            {/* 🌟 View Project Button — synchronized glow */}
-            <motion.a
-              href="#"
-              style={{
-                boxShadow: boxShadowValue,
-                borderColor: borderColorValue,
-              }}
-              animate={{ opacity: [0.8, 1, 0.8] }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-block mt-2 px-7 py-2 border text-[#D4AF37] rounded-full text-xs tracking-widest uppercase hover:bg-[#D4AF37] hover:text-black transition-all duration-300"
-            >
-              View Project
-            </motion.a>
+            {/* 🌟 View Project Button (Next.js Link + Framer Glow) */}
+            <Link href="/projects/the-symphony-of-shadows" legacyBehavior passHref>
+              <motion.a
+                aria-label="View The Symphony of Shadows project"
+                style={{
+                  boxShadow: boxShadowValue,
+                  borderColor: borderColorValue,
+                }}
+                animate={{ opacity: [0.8, 1, 0.8] }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-block mt-2 px-7 py-2 border text-[#D4AF37] rounded-full text-xs tracking-widest uppercase hover:bg-[#D4AF37] hover:text-black transition-all duration-300"
+              >
+                View Project
+              </motion.a>
+            </Link>
           </motion.div>
         </div>
 
