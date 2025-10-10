@@ -14,13 +14,13 @@ const projects = [
   },
   {
     title: "Golden Harmony Lounge",
-    subtitle: "Private Residence – Paris",
+    subtitle: "Private Residence – York",
     image: "https://res.cloudinary.com/dnmoy5wua/image/upload/v1759318564/IMG_0025_tyavad.jpg",
     category: "Living Room",
   },
   {
     title: "Whispering Shadows Bedroom",
-    subtitle: "Master Suite – Dubai",
+    subtitle: "Master Suite – Leeds",
     image: "https://res.cloudinary.com/dnmoy5wua/image/upload/v1759279442/IMG_0643_dzasll.jpg",
     category: "Bedroom",
   },

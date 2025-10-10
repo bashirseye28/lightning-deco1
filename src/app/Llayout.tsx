@@ -1,10 +1,12 @@
 import "./globals.css"
 import type { Metadata } from "next"
+import { usePathname } from "next/navigation"
 import Navbar from "@/components/Navbar/Navbar"
 import Footer from "@/components/Footer/Footer"
+import { ReactNode } from "react"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lightningdeco.com"), // ✅ Ensures proper absolute URLs
+  metadataBase: new URL("https://lightningdeco.com"),
   title: {
     default: "Lightning Deco | The Art of Shadow and Light",
     template: "%s | Lightning Deco",
@@ -47,17 +49,11 @@ export const metadata: Metadata = {
     ],
   },
   authors: [{ name: "Lightning Deco", url: "https://lightningdeco.com" }],
-  themeColor: "#D4AF37", // Gold accent on mobile browsers
-  alternates: {
-    canonical: "https://lightningdeco.com",
-  },
+  themeColor: "#D4AF37",
+  alternates: { canonical: "https://lightningdeco.com" },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+function SchemaScript() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -87,9 +83,38 @@ export default function RootLayout({
   }
 
   return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  )
+}
+
+/**
+ * RootLayout
+ * - Automatically hides Navbar/Footer for /admin pages
+ * - Keeps public pages intact
+ */
+function LayoutContent({ children }: { children: ReactNode }) {
+  const pathname =
+    typeof window !== "undefined"
+      ? window.location.pathname
+      : ("" as string)
+  const isAdmin = pathname.startsWith("/admin")
+
+  return (
+    <>
+      {!isAdmin && <Navbar />}
+      <main className="relative min-h-screen">{children}</main>
+      {!isAdmin && <Footer />}
+    </>
+  )
+}
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
     <html lang="en">
       <head>
-        {/* ✅ Mobile & Browser Settings */}
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -99,24 +124,11 @@ export default function RootLayout({
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"
         />
-        <meta name="theme-color" content="#D4AF37" /> {/* Gold theme color */}
+        <meta name="theme-color" content="#D4AF37" />
       </head>
-
       <body className="bg-black text-white font-body antialiased">
-        {/* ✅ Navbar */}
-        <Navbar />
-
-        {/* ✅ Main Content */}
-        <main className="relative min-h-screen">{children}</main>
-
-        {/* ✅ Footer */}
-        <Footer />
-
-        {/* ✅ Structured Data for SEO */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <LayoutContent>{children}</LayoutContent>
+        <SchemaScript />
       </body>
     </html>
   )

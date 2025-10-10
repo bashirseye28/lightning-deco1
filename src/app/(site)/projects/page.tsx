@@ -7,7 +7,7 @@ import ProjectsGrid from "@/components/Projects/ProjectGrid"
 import FeaturedProject from "@/components/Projects/FeaturedProject"
 import ProcessPhilosophy from "@/components/Projects/ProcessPhilosophy"
 import ClientQuote from "@/components/Projects/ClientQuote"
-import FadeToLight from "@/components/Projects/FadeToLight"
+// import FadeToLight from "@/components/Projects/FadeToLight"
 
 export default function ProjectsPage() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
       <ClientQuote />
 
       {/* 7️⃣ Fade to Light Transition */}
-      <FadeToLight />
+      {/* <FadeToLight /> */}
     </main>
   )
 }

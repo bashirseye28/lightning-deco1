@@ -1,3 +1,4 @@
+
 "use client"
 
 import { motion, type Transition } from "framer-motion"
@@ -36,7 +37,7 @@ export default function SymphonyOfShadowsPage() {
       <section className="relative h-[95vh] w-full overflow-hidden">
         <Image
           src="https://res.cloudinary.com/dnmoy5wua/image/upload/v1759318564/IMG_0025_tyavad.jpg"
-          alt="The Symphony of Shadows – Dubai Penthouse"
+          alt="The Symphony of Shadows – Leeds Penthouse"
           fill
           priority
           className="object-cover object-center brightness-[0.9]"
@@ -59,7 +60,7 @@ export default function SymphonyOfShadowsPage() {
             transition={{ duration: 1, delay: 0.3 }}
             className="text-[#D4AF37] tracking-[0.25em] uppercase text-xs md:text-sm"
           >
-            Dubai Penthouse
+            Leeds Penthouse
           </motion.p>
 
           <motion.div
@@ -159,7 +160,7 @@ export default function SymphonyOfShadowsPage() {
             “Lightning Deco transformed our penthouse into a sanctuary of shadow and reflection.”
           </p>
           <footer className="mt-6 text-[#D4AF37]/90 uppercase tracking-[0.2em] text-xs">
-            — Private Client, Dubai
+            — Private Client, Leeds
           </footer>
         </motion.blockquote>
       </section>

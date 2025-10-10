@@ -21,7 +21,7 @@ const testimonials = [
     text:
       "Their mastery of atmosphere — balancing shadow and radiance — turns interiors into experiences. Truly exceptional work.",
     name: "Omar A.",
-    role: "Dubai Client",
+    role: "Leeds Client",
   },
   {
     text:
@@ -86,7 +86,7 @@ export default function AboutTestimonials() {
           viewport={{ once: true }}
           className="text-[#222831]/80 max-w-2xl mx-auto mb-12"
         >
-          Trusted by homeowners and businesses across the UK, Dubai, and beyond.
+          Trusted by homeowners and businesses across the UK, Leeds, and beyond.
         </motion.p>
 
         {/* Carousel with swipe */}

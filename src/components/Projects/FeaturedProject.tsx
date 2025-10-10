@@ -50,7 +50,7 @@ export default function FeaturedProject() {
         <motion.div style={{ y, opacity }} className="absolute inset-0 will-change-transform">
           <Image
             src="https://res.cloudinary.com/dnmoy5wua/image/upload/v1759318564/IMG_0025_tyavad.jpg"
-            alt="Dubai Penthouse by Lightning Deco"
+            alt="Leeds Penthouse by Lightning Deco"
             fill
             priority
             className="object-cover object-center brightness-[0.85]"
@@ -98,7 +98,7 @@ export default function FeaturedProject() {
             <p className="text-[#F9F7F1]/85 font-lato text-[15px] leading-relaxed mb-8 max-w-md">
               A penthouse that harmonizes architecture and atmosphere —
               crafted around the poetry of shadow, reflection, and golden light.
-              Located in Dubai, it embodies the dialogue between stillness and illumination.
+              Located in Leeds, it embodies the dialogue between stillness and illumination.
             </p>
 
             {/* 🌟 View Project Button (Next.js Link + Framer Glow) */}
