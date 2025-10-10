@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import emailjs from "@emailjs/browser"
+import { CheckCircle, Loader2 } from "lucide-react"
 
 export default function ConsultationForm() {
   const [formData, setFormData] = useState({
@@ -13,51 +13,47 @@ export default function ConsultationForm() {
     city: "",
     message: "",
   })
+
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSent, setIsSent] = useState(false)
 
+  // 🧩 Handle input changes
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => setFormData({ ...formData, [e.target.name]: e.target.value })
 
+  // ✅ Simulated Submit (no EmailJS)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
 
-    try {
-      await emailjs.send(
-        "service_xxxxxx", // 🔸 Your EmailJS service ID
-        "template_xxxxxx", // 🔸 Your template ID
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone,
-          project_type: formData.projectType,
-          city: formData.city,
-          message: formData.message,
-        },
-        "public_xxxxxx" // 🔸 Your EmailJS public key
-      )
-      setIsSent(true)
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        projectType: "",
-        city: "",
-        message: "",
-      })
-    } catch (error) {
-      console.error("Email sending failed:", error)
-    } finally {
+    // Simulate sending delay
+    setTimeout(() => {
       setIsSubmitting(false)
-    }
+      setIsSent(true)
+
+      // Reset form after success
+      setTimeout(() => {
+        setIsSent(false)
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          projectType: "",
+          city: "",
+          message: "",
+        })
+      }, 5000)
+    }, 1000)
   }
 
   return (
-    <section id="consultation" className="relative bg-[#F9F7F1] py-32 px-6 md:px-12 lg:px-24 overflow-hidden">
+    <section
+      id="consultation"
+      className="relative bg-[#F9F7F1] py-32 px-6 md:px-12 lg:px-24 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+        {/* Header */}
         <div className="text-center mb-20">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
@@ -83,7 +79,7 @@ export default function ConsultationForm() {
           </p>
         </div>
 
-        {/* Main Grid */}
+        {/* Grid */}
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left Text */}
           <motion.div
@@ -107,7 +103,7 @@ export default function ConsultationForm() {
             </p>
           </motion.div>
 
-          {/* Right Form */}
+          {/* Form */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 60 }}
@@ -193,21 +189,33 @@ export default function ConsultationForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 text-lg font-medium border border-[#D4AF37] text-[#D4AF37] rounded-full hover:bg-[#D4AF37] hover:text-black transition-all duration-300 disabled:opacity-60"
+              className="w-full py-3 text-lg font-medium border border-[#D4AF37] text-[#D4AF37] rounded-full hover:bg-[#D4AF37] hover:text-black transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2"
             >
-              {isSubmitting ? "Sending..." : "Send Request"}
+              {isSubmitting ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                "Send Request"
+              )}
             </button>
 
             {isSent && (
-              <p className="text-center text-[#1E3A5F] mt-6 font-medium">
-                ✅ Thank you! Your message has been sent successfully.
-              </p>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-center justify-center gap-2 text-center text-[#1E3A5F] mt-6 font-medium"
+              >
+                <CheckCircle size={20} className="text-[#4CAF50]" />
+                <span>Your message has been received successfully.</span>
+              </motion.div>
             )}
           </motion.form>
         </div>
       </div>
 
-      {/* Subtle Background Layer */}
+      {/* Decorative Background */}
       <div className="absolute inset-0 bg-[url('https://res.cloudinary.com/dnmoy5wua/image/upload/v1759400000/paper-texture_ivory.png')] opacity-10 bg-cover bg-center pointer-events-none" />
     </section>
   )
