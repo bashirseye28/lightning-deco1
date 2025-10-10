@@ -95,7 +95,7 @@ export default function Footer() {
             <h3 className="text-[#D4AF37] font-playfair text-xl mb-5">Studio</h3>
             <ul className="space-y-2 text-gray-400 font-lato">
               <li>0757 874 2523</li>
-              <li>lightning.inquiriess@gmail.com</li>
+              <li>lightingdeco.info@gmail.com</li>
               <li>Mon – Sat  9 AM – 6 PM</li>
               <li>Sun  10 AM – 5 PM</li>
             </ul>

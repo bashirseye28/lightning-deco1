@@ -25,10 +25,10 @@ export default function ContactInfoGrid() {
       detail: "Send us your project brief or inquiry.",
       content: (
         <Link
-          href="mailto:lightning.inquiriess@gmail.com"
+          href="mailto:Lightingdeco.info@gmail.com"
           className="text-lg font-medium text-[#1E3A5F] hover:text-[#D4AF37] transition-colors"
         >
-          lightning.inquiriess@gmail.com
+          lightingdeco.info@gmail.com
         </Link>
       ),
     },
